@@ -1,0 +1,10 @@
+server:
+  port: 9090
+  tomcat:
+    threads:
+      max: 2000
+
+spring:
+  application:
+    name: mock-service
+
