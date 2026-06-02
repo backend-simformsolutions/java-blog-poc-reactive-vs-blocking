@@ -1,7 +1,20 @@
 server:
   port: 8081
+  netty:
+    connection-timeout: 5000
 
 spring:
   application:
     name: reactive-service
-
+  datasource:
+    url: jdbc:h2:mem:productsdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: true

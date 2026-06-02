@@ -1,6 +1,8 @@
 package com.blog.poc.reactive.service;
 
 import com.blog.poc.reactive.dto.DashboardResponse;
+import com.blog.poc.reactive.entity.Product;
+import com.blog.poc.reactive.repository.ProductRepository;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -12,22 +14,21 @@ import java.util.Map;
 @Service
 public class ProductService {
 
+    private final ProductRepository productRepository;
     private final WebClient webClient;
 
-    private static final List<Map<String, Object>> PRODUCTS = List.of(
-            Map.of("id", 1, "name", "Wireless Mouse", "category", "Electronics"),
-            Map.of("id", 2, "name", "Mechanical Keyboard", "category", "Electronics"),
-            Map.of("id", 3, "name", "Standing Desk", "category", "Furniture"),
-            Map.of("id", 4, "name", "Monitor Arm", "category", "Accessories"),
-            Map.of("id", 5, "name", "USB-C Hub", "category", "Electronics")
-    );
-
-    public ProductService(WebClient webClient) {
+    public ProductService(ProductRepository productRepository, WebClient webClient) {
+        this.productRepository = productRepository;
         this.webClient = webClient;
     }
 
     public Mono<DashboardResponse> getDashboard() {
-        Mono<List<Map<String, Object>>> productsMono = Mono.just(PRODUCTS);
+        List<Product> products = productRepository.findAll();
+        List<Map<String, Object>> productList = products.stream()
+                .map(p -> Map.<String, Object>of("id", p.getId(), "name", p.getName(), "category", p.getCategory()))
+                .toList();
+
+        Mono<List<Map<String, Object>>> productsMono = Mono.just(productList);
 
         Mono<Map<String, Object>> inventoryMono = webClient.get()
                 .uri("/mock/inventory")
