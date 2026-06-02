@@ -33,7 +33,7 @@ sudo apt-get update && sudo apt-get install k6
 java-blog-poc-reactive-vs-blocking/
 ├── mock-service/           # Shared mock downstream APIs (port 9090)
 ├── blocking-service/       # Spring Boot MVC + JPA + H2 (port 8080)
-├── reactive-service/       # Spring WebFlux + WebClient (port 8081)
+├── reactive-service/       # Spring WebFlux + JPA + H2 (port 8081)
 ├── k6-test/                # k6 benchmark scripts
 ├── pom.xml                 # Parent POM
 └── README.md
@@ -121,7 +121,7 @@ Returns aggregated product data, inventory status, and pricing info.
 |-----------------|-----------------------|-----------------------|
 | Framework       | Spring Boot MVC       | Spring WebFlux        |
 | HTTP Client     | RestTemplate          | WebClient             |
-| Database        | JPA + H2              | In-memory list        |
+| Database        | JPA + H2              | JPA + H2              |
 | Server          | Tomcat                | Netty                 |
 | Mock APIs       | mock-service (port 9090) | mock-service (port 9090) |
 

@@ -1,0 +1,43 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+
+# Maven
+target/
+*.jar
+*.war
+*.ear
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# Java
+*.class
+*.log
+*.ctxt
+.classpath
+.project
+.settings/
+bin/
+out/
+
+# Spring Boot
+*.jar
+*.war
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local
+*.local
+.env
+.env.local
